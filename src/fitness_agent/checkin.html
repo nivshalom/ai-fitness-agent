@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Synthetic check-in portal</title>
+</head>
+<body>
+  <main data-client="$client_id">
+    <h1>$label check-ins</h1>
+    $entries
+  </main>
+  <script>
+    document.querySelectorAll('button[aria-controls]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const details = document.getElementById(button.getAttribute('aria-controls'));
+        details.hidden = !details.hidden;
+        button.setAttribute('aria-expanded', String(!details.hidden));
+      });
+    });
+  </script>
+</body>
+</html>

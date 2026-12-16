@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-fitness-agent-portfolio"
+version = "0.1.0"
+description = "A synthetic weekly check-in workflow for fitness coaching"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.12,<3",
+    "streamlit>=1.55,<2",
+]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.51,<2"]
+llm = ["openai>=2,<4"]
+
+[project.scripts]
+fitness-agent = "fitness_agent.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fitness_agent = ["checkin.html"]
